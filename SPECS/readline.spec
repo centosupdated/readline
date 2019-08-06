@@ -1,7 +1,7 @@
 Summary: A library for editing typed command lines
 Name: readline
 Version: 6.2
-Release: 10%{?dist}
+Release: 11%{?dist}
 License: GPLv3+
 Group: System Environment/Libraries
 URL: http://cnswww.cns.cwru.edu/php/chet/readline/rltop.html
@@ -20,6 +20,7 @@ Patch22:  readline-6.2-cppmacro.patch
 # in new version of readline needs to be deleted
 Patch23:  readline-6.2-gdb.patch
 Patch24:  readline-6.2-rl_trace.patch
+Patch25:  readline-7.0-bracketed-paste.patch
 Requires(post): /sbin/install-info
 Requires(preun): /sbin/install-info
 BuildRequires: ncurses-devel
@@ -65,6 +66,7 @@ library.
 %patch22 -p1 -b .cppmacro
 %patch23 -p1 -b .gdb
 %patch24 -p1 -b .rl
+%patch25 -p1 -b .bracketed-paste
 
 pushd examples
 rm -f rlfe/configure
@@ -142,6 +144,10 @@ fi
 %{_libdir}/lib*.a
 
 %changelog
+* Tue Mar 12 2019 Siteshwar Vashisht <svashisht@redhat.com> - 6.2-11
+- Add support for bracketed paste mode
+  Resolves: #1573899
+
 * Mon Feb 13 2017 Siteshwar Vashisht <svashisht@redhat.com> - 6.2-10
 - Fix for slow behaviour while pasting text
   Resolves: #1300513
